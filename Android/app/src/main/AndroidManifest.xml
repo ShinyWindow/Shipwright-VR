@@ -35,6 +35,8 @@
         android:hardwareAccelerated="true">
 
         <meta-data android:name="com.oculus.supportedDevices" android:value="quest2|questpro|quest3|quest3s" />
+        <!-- Pico: mark as a VR app, otherwise the Pico shell keeps input focus (session never FOCUSED) -->
+        <meta-data android:name="pvr.app.type" android:value="vr" />
 
         <activity
             android:name=".LauncherActivity"
@@ -46,6 +48,7 @@
                 <action android:name="android.intent.action.MAIN" />
                 <category android:name="android.intent.category.LAUNCHER" />
                 <category android:name="com.oculus.intent.category.VR" />
+                <category android:name="org.khronos.openxr.intent.category.IMMERSIVE_HMD" />
             </intent-filter>
         </activity>
 
